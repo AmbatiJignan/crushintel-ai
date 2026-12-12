@@ -144,7 +144,7 @@ export function NewCaseForm() {
     }
     setValidationErrors([]);
     setSubmitting(true);
-    setUploadProgress("Creating case in authoritative SQLite database...");
+    setUploadProgress("Creating case in authoritative database...");
 
     try {
       const payload = buildDbCasePayload(form);
@@ -922,7 +922,7 @@ export function NewCaseForm() {
         {submitting ? (
           <div className="rounded border border-light-primary/35 bg-light-primary-soft p-3 flex flex-col gap-1.5">
             <div className="flex items-center justify-between font-mono text-[11px] text-light-primary">
-              <span>{uploadProgress ?? "Saving case & evidence to FastAPI SQLite..."}</span>
+              <span>{uploadProgress ?? "Saving case & evidence to FastAPI database..."}</span>
               <span>Authoritative DB</span>
             </div>
             <div className="h-1.5 w-full rounded-full bg-light-surface-container overflow-hidden">

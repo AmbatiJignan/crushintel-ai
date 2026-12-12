@@ -157,3 +157,64 @@ def test_blob_upload_hydration_and_delete_when_token_configured(
     del_resp = client.delete(f"/api/cases/{case_num}")
     assert del_resp.status_code == 200
     assert blob_key in deleted_targets
+
+
+def test_case_deletion_retains_historical_pdf_reports(
+    client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.agents import run_store
+    from app.agents.run_store import RunStore
+    from app.agents.state import AgentRun
+
+    runs_dir = tmp_path / "runs"
+    reports_dir = tmp_path / "reports"
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(settings, "reports_dir", reports_dir)
+
+    store = RunStore(runs_dir=runs_dir)
+    monkeypatch.setattr(run_store, "default_run_store", store)
+
+    create_resp = client.post(
+        "/api/cases",
+        json={
+            "accident_type": "rear_end",
+            "location_text": "Retention Verification Corridor",
+            "road_condition": "dry",
+        },
+    )
+    assert create_resp.status_code == 201
+    case_num = create_resp.json()["case_number"]
+
+    seeded_run = AgentRun(
+        run_id="retentioncheck1",
+        status="COMPLETED",
+        pipeline_stage="COMPLETED",
+        case_id=case_num,
+        case_input={
+            "case_id": case_num,
+            "accident_type": "rear_end",
+            "location_text": "Retention Verification Corridor",
+            "road_condition": "dry",
+            "vehicle_a_model": "toyota_fortuner",
+            "vehicle_b_model": "mercedes_gls_580",
+        },
+    )
+    store.write_run_atomic(seeded_run)
+
+    exp = client.post(f"/api/runs/{case_num}/export-pdf", json={"screenshots": []})
+    assert exp.status_code == 200, exp.text
+    report_id = exp.json()["report_id"]
+
+    del_resp = client.delete(f"/api/cases/{case_num}")
+    assert del_resp.status_code == 200
+
+    assert client.get(f"/api/cases/{case_num}").status_code == 404
+
+    listed = client.get(f"/api/reports?case_id={case_num}")
+    assert listed.status_code == 200
+    assert any(item["report_id"] == report_id for item in listed.json())
+
+    dl = client.get(f"/api/reports/{report_id}/download")
+    assert dl.status_code == 200
+    assert dl.content.startswith(b"%PDF-")

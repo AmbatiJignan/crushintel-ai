@@ -307,7 +307,7 @@ def update_case(
     responses={404: {"model": ErrorResponse}},
 )
 def delete_case(case_ref: str, db: Session = Depends(get_db)) -> dict[str, object]:
-    """Delete an uploaded case and clean up its owned original files cleanly."""
+    """Delete an uploaded case and its evidence files/blobs while intentionally retaining historical PDF reports."""
     case = _resolve_db_case(db, case_ref, with_evidence=True)
     case_num = case.case_number
     case_id_int = case.id

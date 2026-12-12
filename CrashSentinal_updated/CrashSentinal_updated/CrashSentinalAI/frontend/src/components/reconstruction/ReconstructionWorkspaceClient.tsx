@@ -20,6 +20,7 @@ import {
   buildWorldEmbedUrl,
   exportPdf,
   fileUrl,
+  getApiBase,
   getDbCase,
   getReconstruction,
   getRun,
@@ -170,7 +171,7 @@ export function ReconstructionWorkspaceClient({
         if (activeCaseRef.current !== caseId) return;
         setErrorMsg(
           isApiOfflineError(err)
-            ? "Authoritative FastAPI backend is offline. Start port 8000 and retry."
+            ? `Authoritative FastAPI backend is temporarily unreachable at ${getApiBase()} (cloud free-tier wake-up may take ~30–50s; please retry).`
             : err instanceof Error
               ? err.message
               : "Failed to load selected case.",
@@ -203,7 +204,7 @@ export function ReconstructionWorkspaceClient({
     } catch (err) {
       setErrorMsg(
         isApiOfflineError(err)
-          ? "Backend offline at http://127.0.0.1:8000."
+          ? `Backend temporarily unreachable at ${getApiBase()} (cloud free-tier wake-up may take ~30–50s; please retry).`
           : err instanceof Error
             ? err.message
             : "Unable to load cases.",

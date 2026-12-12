@@ -140,7 +140,7 @@ async function requestJson<T>(
     throw new ApiError({
       status: 0,
       errorCode: "BACKEND_OFFLINE",
-      message: "Backend offline or unreachable.",
+      message: "Backend temporarily unreachable (if free-tier cloud hosting is waking up, wait ~30–50 seconds and retry).",
       isNetworkError: true,
     });
   } finally {
@@ -191,7 +191,7 @@ export async function uploadCaseEvidence(
   return requestJson<DbEvidenceFile>(
     `/api/cases/${encodeURIComponent(caseRef)}/evidence`,
     { method: "POST", body: fd },
-    30000,
+    60000,
   );
 }
 

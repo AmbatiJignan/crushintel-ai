@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import {
   deleteDbCase,
+  getApiBase,
   getUnifiedCases,
   isApiOfflineError,
   listReportsSafely,
@@ -37,7 +38,7 @@ export function CasesRegistryClient() {
     } catch (err) {
       setErrorMsg(
         isApiOfflineError(err)
-          ? "Authoritative FastAPI backend is offline."
+          ? `Authoritative FastAPI backend is temporarily unreachable at ${getApiBase()} (cloud free-tier wake-up may take ~30–50s; please retry).`
           : err instanceof Error
             ? err.message
             : "Failed to load cases.",
@@ -52,7 +53,11 @@ export function CasesRegistryClient() {
   }, [loadAll]);
 
   async function handleDelete(caseId: string) {
-    if (!window.confirm(`Delete case ${caseId} and its uploaded files? This cannot be undone.`)) {
+    if (
+      !window.confirm(
+        `Delete case ${caseId} and its uploaded photos? Historical PDF reports remain intentionally archived.`,
+      )
+    ) {
       return;
     }
     setDeletingId(caseId);
@@ -85,7 +90,7 @@ export function CasesRegistryClient() {
         <div className="flex flex-col gap-1">
           <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-light-primary">
             <FolderKanban className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>AUTHORITATIVE SQLITE CASE MANAGEMENT</span>
+            <span>AUTHORITATIVE CASE DATABASE &amp; REGISTRY</span>
           </div>
           <h1 className="font-headline text-headline-lg text-light-on-surface">
             Accident Case Registry ({cases.length})

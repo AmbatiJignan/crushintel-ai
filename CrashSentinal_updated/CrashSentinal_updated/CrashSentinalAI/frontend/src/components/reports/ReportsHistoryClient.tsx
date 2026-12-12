@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import {
   exportPdf,
+  getApiBase,
   getUnifiedCases,
   isApiOfflineError,
   listReports,
@@ -47,7 +48,7 @@ export function ReportsHistoryClient({
     } catch (err) {
       setErrorMsg(
         isApiOfflineError(err)
-          ? "Backend offline at http://127.0.0.1:8000."
+          ? `Backend temporarily unreachable at ${getApiBase()} (cloud free-tier wake-up may take ~30–50s; please retry).`
           : err instanceof Error
             ? err.message
             : "Failed to load reports.",
@@ -91,6 +92,9 @@ export function ReportsHistoryClient({
           <h1 className="font-headline text-headline-lg text-light-on-surface">
             Investigation Reports ({reports.length})
           </h1>
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            Retention policy: Generated PDF reports remain intentionally archived even if a source case is deleted.
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
