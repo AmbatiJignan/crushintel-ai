@@ -12,9 +12,8 @@ services:
     name: crushintel-api
     runtime: python
     plan: free
-    rootDir: CRASHINTEL/BACKEND/CrashSentinal_updated (2)/CrashSentinal_updated/CrashSentinalAI/backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: pip install -r "CRASHINTEL/BACKEND/CrashSentinal_updated (2)/CrashSentinal_updated/CrashSentinalAI/backend/requirements.txt"
+    startCommand: cd "CRASHINTEL/BACKEND/CrashSentinal_updated (2)/CrashSentinal_updated/CrashSentinalAI/backend" && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
       - key: APP_ENV
