@@ -1,0 +1,44 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.docker.example
+!.env.example
+
+# Databases and mutable runtime artifacts
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+originals/
+derived/
+**/backend/originals/
+**/backend/derived/
+**/backend/data/cache/
+**/backend/data/reports/
+**/backend/data/runs/
+**/data/vision_samples/*.jpg
+**/data/vision_samples/*.jpeg
+**/data/vision_samples/*.jfif
+**/data/vision_samples/*.png
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Next.js / Vite build outputs
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+
+# Archives, OS metadata, and preserved nested git backups
+_archive/
+__MACOSX/
+.backup-nested-git/
+*.zip
+*.blend
+.DS_Store
+Thumbs.db

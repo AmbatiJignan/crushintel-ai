@@ -1,0 +1,13 @@
+{
+  "c1_tree_front.jpg":    {"zone": "front_bumper", "additional_zones": ["right_front"], "severity": "severe"},
+  "c2_teal_sedan.jpg":    {"zone": "front_bumper", "additional_zones": ["right_front"], "severity": "moderate"},
+  "c2_grey_suv.jpg":      {"zone": "rear_bumper",  "additional_zones": ["left_rear"], "severity": "minor"},
+  "c5_blue_suv.jpg":      {"zone": "right_front",  "additional_zones": ["front_bumper"], "severity": "severe"},
+  "c5_grey_front.jpg":    {"zone": "front_bumper", "additional_zones": ["left_front", "right_front"], "severity": "severe"},
+  "c8_taxi.jpg":          {"zone": "front_bumper", "additional_zones": ["right_front"], "severity": "severe"},
+  "c8_grey_car.jpg":      {"zone": "front_bumper", "additional_zones": ["left_front"], "severity": "severe"},
+  "Car_Crash_6.jpg":      {"zone": "roof",         "additional_zones": [], "severity": "severe"},
+  "Car_Crash_front.jpg":  {"zone": "front_bumper", "additional_zones": ["right_front"], "severity": "moderate"},
+  "Car_crash_rear.jpg":   {"zone": "rear_bumper",  "additional_zones": ["left_rear"], "severity": "moderate"},
+  "c7_aerial.jpg":        {"zone": "unclear",      "additional_zones": [], "severity": "unclear"}
+}

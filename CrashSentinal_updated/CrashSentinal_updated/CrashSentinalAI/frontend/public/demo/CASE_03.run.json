@@ -1,0 +1,320 @@
+{
+  "run_id": "959d801cb43b4e47b10b10698f0dc32c",
+  "status": "COMPLETED",
+  "error": null,
+  "case_id": "CASE_03",
+  "case_input": {
+    "case_id": "CASE_03",
+    "data_origin": "SYNTHETIC",
+    "road_condition": "dry",
+    "measurements": {
+      "skid_owner": "VEHICLE_A"
+    },
+    "evidence": {
+      "fir_text_file": "data/fir_samples/fir_en_before_braking.txt",
+      "photos": []
+    },
+    "insurer_records": {},
+    "dashcam_events": []
+  },
+  "facts": {
+    "statements": [
+      {
+        "party": "DRIVER_A",
+        "claimed_speed_kmh": 25.0,
+        "speed_unit_stated": "kmh",
+        "speed_reference": "BEFORE_BRAKING",
+        "brake_point_m": 15.0,
+        "brake_unit_stated": "m",
+        "signal_claim": "green",
+        "own_vehicle_zone": "front_bumper",
+        "other_vehicle_zone": "rear_bumper",
+        "own_vehicle_zone_text": "front bumper",
+        "other_vehicle_zone_text": "rear bumper",
+        "source_quote": "I was approaching the signal on a green light at 25 km/h, braked 15 m before impact when Vehicle B stopped abruptly ahead of me without hazard lights. My front bumper hit the rear bumper of Vehicle B.",
+        "source_language": "en",
+        "quote_verified": true
+      },
+      {
+        "party": "DRIVER_B",
+        "claimed_speed_kmh": null,
+        "speed_unit_stated": "unstated",
+        "speed_reference": "UNSPECIFIED",
+        "brake_point_m": null,
+        "brake_unit_stated": "unstated",
+        "signal_claim": null,
+        "own_vehicle_zone": "rear_bumper",
+        "other_vehicle_zone": null,
+        "own_vehicle_zone_text": "rear bumper",
+        "other_vehicle_zone_text": null,
+        "source_quote": "I slowed down due to traffic ahead and felt an impact from behind on my rear bumper.",
+        "source_language": "en",
+        "quote_verified": true
+      }
+    ],
+    "extraction_status": "COMPLETED",
+    "ambiguity_notes": [],
+    "cached": true
+  },
+  "observations": [],
+  "physics": {
+    "check_type": "SKID_TO_SPEED",
+    "status": "NOT_RUN",
+    "reason": "MISSING_MEASUREMENT",
+    "vehicle_attributed": null,
+    "skid_distance_m": null,
+    "friction_range": {
+      "low": 0.5,
+      "nominal": 0.7,
+      "high": 0.8
+    },
+    "speed_range_kmh": null,
+    "speed_reference": "START_OF_MEASURED_SKID",
+    "status_label": "NOT_RUN",
+    "assumptions": [
+      "level road",
+      "friction range supplied"
+    ],
+    "limitations": [
+      "ABS may reduce visible marks",
+      "not an impact-speed estimate"
+    ],
+    "human_verification_required": true
+  },
+  "route": {
+    "route": "STANDARD_ADJUSTER_REVIEW",
+    "reason_codes": [
+      "CRITICAL_INPUTS_MISSING"
+    ],
+    "human_review_required": true,
+    "final_claim_decision": null
+  },
+  "findings": [
+    {
+      "finding_id": "speed_comparison_DRIVER_A",
+      "party": "DRIVER_A",
+      "kind": "UNKNOWN",
+      "verdict": "UNKNOWN",
+      "is_conflict": false,
+      "reason": "INSUFFICIENT_DATA: missing skid_length_m",
+      "claimed_speed_kmh": 25.0,
+      "calculated_range_kmh": null,
+      "source_references": [
+        "FIR (DRIVER_A): \"I was approaching the signal on a green light at 25 km/h, braked 15 m before impact when Vehicle B stopped abruptly ahead of me without hazard lights. My front bumper hit the rear bumper of Vehicle B.\"",
+        "Measurement: skid_length_m=None, skid_owner=VEHICLE_A, status=NOT_RUN (MISSING_MEASUREMENT)"
+      ],
+      "summary": "DRIVER_A speed claim (25.0 km/h, ref=BEFORE_BRAKING) cannot be checked due to INSUFFICIENT_DATA (missing skid_length_m)."
+    }
+  ],
+  "damage_matches": [
+    {
+      "vehicle_label": "vehicle_a",
+      "party": "DRIVER_A",
+      "fir_zone": "front_bumper",
+      "vision_zone": null,
+      "match": "UNKNOWN",
+      "status": "UNKNOWN",
+      "reason": "MISSING_PHOTOS",
+      "review_flag": null
+    },
+    {
+      "vehicle_label": "vehicle_b",
+      "party": "DRIVER_B",
+      "fir_zone": "rear_bumper",
+      "vision_zone": null,
+      "match": "UNKNOWN",
+      "status": "UNKNOWN",
+      "reason": "MISSING_PHOTOS",
+      "review_flag": null
+    }
+  ],
+  "review_flags": [
+    "GAP (MISSING_PHOTO_VEHICLE_A): Missing damage photos for vehicle_a (DRIVER_A).",
+    "GAP (MISSING_PHOTO_VEHICLE_B): Missing damage photos for vehicle_b (DRIVER_B).",
+    "GAP (MISSING_SKID_LENGTH): Missing measured skid length (m) required to verify speed claim.",
+    "GAP (MISSING_INSURER_RECORD_DRIVER_A): Missing insurer policy and prior claims record for DRIVER_A.",
+    "GAP (MISSING_INSURER_RECORD_DRIVER_B): Missing insurer policy and prior claims record for DRIVER_B."
+  ],
+  "risk": {
+    "DRIVER_A": {
+      "party": "DRIVER_A",
+      "score": 0,
+      "score_type": "RISK_INDICATOR_NOT_PROBABILITY",
+      "included": [],
+      "excluded": [],
+      "rule_version": "demo-1"
+    },
+    "DRIVER_B": {
+      "party": "DRIVER_B",
+      "score": 15,
+      "score_type": "RISK_INDICATOR_NOT_PROBABILITY",
+      "included": [
+        {
+          "id": "PRE_EXISTING_DAMAGE",
+          "weight": 15,
+          "source": "reviewer_entered",
+          "reason": "Rust visible on rear bumper in photo"
+        }
+      ],
+      "excluded": [],
+      "rule_version": "demo-1"
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "MISSING_PHOTO_VEHICLE_A",
+      "category": "photos",
+      "description": "Missing damage photos for vehicle_a (DRIVER_A).",
+      "party_or_vehicle": "vehicle_a"
+    },
+    {
+      "gap_id": "MISSING_PHOTO_VEHICLE_B",
+      "category": "photos",
+      "description": "Missing damage photos for vehicle_b (DRIVER_B).",
+      "party_or_vehicle": "vehicle_b"
+    },
+    {
+      "gap_id": "MISSING_SKID_LENGTH",
+      "category": "skid_length",
+      "description": "Missing measured skid length (m) required to verify speed claim.",
+      "party_or_vehicle": null
+    },
+    {
+      "gap_id": "MISSING_INSURER_RECORD_DRIVER_A",
+      "category": "insurer_records",
+      "description": "Missing insurer policy and prior claims record for DRIVER_A.",
+      "party_or_vehicle": "DRIVER_A"
+    },
+    {
+      "gap_id": "MISSING_INSURER_RECORD_DRIVER_B",
+      "category": "insurer_records",
+      "description": "Missing insurer policy and prior claims record for DRIVER_B.",
+      "party_or_vehicle": "DRIVER_B"
+    }
+  ],
+  "drafted_requests": [
+    {
+      "gap_id": "MISSING_PHOTO_VEHICLE_A",
+      "recipient": "Claims Intake / Field Adjuster",
+      "text": "Case CASE_03: Please upload clear exterior vehicle damage photographs for vehicle_a."
+    },
+    {
+      "gap_id": "MISSING_PHOTO_VEHICLE_B",
+      "recipient": "Claims Intake / Field Adjuster",
+      "text": "Case CASE_03: Please upload clear exterior vehicle damage photographs for vehicle_b."
+    },
+    {
+      "gap_id": "MISSING_SKID_LENGTH",
+      "recipient": "Crash Scene Reconstruction Unit",
+      "text": "Case CASE_03: Please provide the measured skid mark length in metres from the scene inspection."
+    },
+    {
+      "gap_id": "MISSING_INSURER_RECORD_DRIVER_A",
+      "recipient": "Underwriting / Claims History Desk",
+      "text": "Case CASE_03: Please provide policy tenure and prior claims history records for DRIVER_A."
+    },
+    {
+      "gap_id": "MISSING_INSURER_RECORD_DRIVER_B",
+      "recipient": "Underwriting / Claims History Desk",
+      "text": "Case CASE_03: Please provide policy tenure and prior claims history records for DRIVER_B."
+    }
+  ],
+  "completed_actions": [
+    "run_extraction",
+    "run_vision",
+    "run_physics",
+    "compare_claim",
+    "check_damage_match",
+    "score_risk",
+    "detect_gaps",
+    "draft_evidence_request",
+    "route_case"
+  ],
+  "failed_actions": [],
+  "trace": [
+    {
+      "step": 1,
+      "node": "observe",
+      "action": "run_extraction",
+      "reason": "Extract explicitly stated facts and quotes from the FIR text.",
+      "planner_note": "Deterministic order: next pending action 'run_extraction'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:05:24.592531+00:00"
+    },
+    {
+      "step": 2,
+      "node": "observe",
+      "action": "run_vision",
+      "reason": "No vehicle photos provided; vision analysis skipped.",
+      "planner_note": "Deterministic order: next pending action 'run_vision'.",
+      "status": "SKIPPED",
+      "timestamp": "2026-12-10T09:05:24.597929+00:00"
+    },
+    {
+      "step": 3,
+      "node": "observe",
+      "action": "run_physics",
+      "reason": "Calculate the skid-start speed range from the measured skid length.",
+      "planner_note": "Deterministic order: next pending action 'run_physics'.",
+      "status": "NOT_RUN",
+      "timestamp": "2026-12-10T09:05:24.607503+00:00"
+    },
+    {
+      "step": 4,
+      "node": "observe",
+      "action": "compare_claim",
+      "reason": "Compare claimed pre-braking speed against the calculated skid-start speed range.",
+      "planner_note": "Deterministic order: next pending action 'compare_claim'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:05:24.615268+00:00"
+    },
+    {
+      "step": 5,
+      "node": "observe",
+      "action": "check_damage_match",
+      "reason": "No photos available for vehicle damage comparison (MISSING_PHOTOS).",
+      "planner_note": "Deterministic order: next pending action 'check_damage_match'.",
+      "status": "UNKNOWN",
+      "timestamp": "2026-12-10T09:05:24.627096+00:00"
+    },
+    {
+      "step": 6,
+      "node": "observe",
+      "action": "score_risk",
+      "reason": "Evaluate deterministic risk indicators from insurer records and confirmed dashcam events.",
+      "planner_note": "Deterministic order: next pending action 'score_risk'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:05:24.632258+00:00"
+    },
+    {
+      "step": 7,
+      "node": "observe",
+      "action": "detect_gaps",
+      "reason": "Identify missing critical evidence inputs needed for full case verification.",
+      "planner_note": "Deterministic order: next pending action 'detect_gaps'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:05:24.644606+00:00"
+    },
+    {
+      "step": 8,
+      "node": "observe",
+      "action": "draft_evidence_request",
+      "reason": "Draft templated requests for each missing evidence item.",
+      "planner_note": "Deterministic order: next pending action 'draft_evidence_request'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:05:24.650508+00:00"
+    },
+    {
+      "step": 9,
+      "node": "observe",
+      "action": "route_case",
+      "reason": "Determine the claim review route from risk scores, conflicts, missing inputs, and damage match.",
+      "planner_note": "Deterministic order: next pending action 'route_case'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:05:24.661708+00:00"
+    }
+  ],
+  "needs_human_attention": false,
+  "human_review_required": true,
+  "final_claim_decision": null
+}

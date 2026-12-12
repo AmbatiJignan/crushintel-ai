@@ -1,0 +1,58 @@
+{
+  "case_id": "CASE_U1",
+  "title": "Wet Intersection Rear-End Suspicion Demo",
+  "data_origin": "USER_SUPPLIED",
+  "road_condition": "wet",
+  "measurements": {
+    "skid_length_m": 18.0,
+    "skid_owner": "VEHICLE_A"
+  },
+  "evidence": {
+    "photos": [
+      {
+        "file": "data/uploads/CASE_U1/461bb91a6cbe40a2a21762c4d823e2aa.jpg",
+        "vehicle_label": "vehicle_a",
+        "sha256": "2df2c6c31a4f2d9f0f9a71d24771888a09d2fba94cf7c766a6992266a584fa27"
+      },
+      {
+        "file": "data/uploads/CASE_U1/69438ef6219947fea9c7a76298850854.jpg",
+        "vehicle_label": "vehicle_b",
+        "sha256": "13540d591ba854ff2836fbcb6dc9fb2f184b7950291cd20467dba52f6f4e71cc"
+      }
+    ],
+    "fir_text": "SYNTHETIC FIR STATEMENT \u2013 CASE_04\r\n\r\nOn 11 December 2026, at approximately 18:30 hours, a road accident was reported at a synthetic urban intersection during rainy weather.\r\n\r\nAccording to DRIVER_A, the white Hyundai Creta was moving slowly when the black Maruti Brezza suddenly approached from behind and collided with its rear portion.\r\n\r\nDRIVER_A stated that the collision occurred because DRIVER_B failed to maintain a safe following distance.\r\n\r\nDRIVER_B provided a different statement, claiming that DRIVER_A abruptly stopped the vehicle without providing any warning.\r\n\r\nA synthetic witness statement recorded that the white vehicle appeared to stop suddenly before the collision.\r\n\r\nBoth drivers reported vehicle damage and requested insurance claim processing.\r\n\r\nThe road surface was wet due to rainfall. The exact collision sequence and responsibility have not yet been independently established.\r\n\r\nThis report contains synthetic information created exclusively for demonstration and testing."
+  },
+  "insurer_records": {
+    "DRIVER_A": {
+      "policy_days_before_incident": 420,
+      "prior_rear_end_claims_24m": 0
+    },
+    "DRIVER_B": {
+      "policy_days_before_incident": 35,
+      "prior_rear_end_claims_24m": 2
+    }
+  },
+  "dashcam_events": [
+    {
+      "party": "DRIVER_A",
+      "event": "abrupt_stop_no_hazard",
+      "confirmed_by": "Human Reviewer"
+    }
+  ],
+  "uploaded_files": [
+    {
+      "field": "photo_vehicle_a",
+      "file": "data/uploads/CASE_U1/461bb91a6cbe40a2a21762c4d823e2aa.jpg",
+      "sha256": "2df2c6c31a4f2d9f0f9a71d24771888a09d2fba94cf7c766a6992266a584fa27",
+      "mime_type": "image/jpeg",
+      "size_bytes": 168241
+    },
+    {
+      "field": "photo_vehicle_b",
+      "file": "data/uploads/CASE_U1/69438ef6219947fea9c7a76298850854.jpg",
+      "sha256": "13540d591ba854ff2836fbcb6dc9fb2f184b7950291cd20467dba52f6f4e71cc",
+      "mime_type": "image/jpeg",
+      "size_bytes": 192002
+    }
+  ]
+}

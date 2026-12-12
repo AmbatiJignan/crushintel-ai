@@ -1,0 +1,11 @@
+SYNTHETIC DATA - FOR HACKATHON DEMONSTRATION ONLY
+FIRST INFORMATION REPORT (SYNTHETIC)
+Case Reference: CI-2026-SYN-001
+Location: Junction of MG Road and 4th Cross, Dry Asphalt
+Road Condition: Dry
+
+Statement of Driver A (Vehicle A - Silver Sedan):
+"I was approaching the signal on a green light at 25 km/h, braked 15 m before impact when Vehicle B stopped abruptly ahead of me without hazard lights. My front bumper hit the rear bumper of Vehicle B."
+
+Statement of Driver B (Vehicle B - White Hatchback):
+"I slowed down due to traffic ahead and felt an impact from behind on my rear bumper."

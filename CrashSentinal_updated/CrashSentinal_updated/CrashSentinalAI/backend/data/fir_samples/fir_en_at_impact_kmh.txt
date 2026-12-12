@@ -1,0 +1,11 @@
+SYNTHETIC DATA - FOR HACKATHON DEMONSTRATION ONLY
+FIRST INFORMATION REPORT (SYNTHETIC)
+Case Reference: CI-2026-SYN-006
+Location: Outer Ring Road Service Lane
+Road Condition: Dry
+
+Statement of Driver A (Vehicle A - Blue SUV):
+"Traffic was moving through the green signal. I was going 25 km/h when we hit the rear of the car in front."
+
+Statement of Driver B (Vehicle B - Grey Sedan):
+"I was stopped at the crosswalk waiting for pedestrians when my rear trunk was struck."

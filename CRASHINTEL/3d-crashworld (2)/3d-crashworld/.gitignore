@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+# Original uncompressed model sources (kept locally, not served by Vite)
+_archive/

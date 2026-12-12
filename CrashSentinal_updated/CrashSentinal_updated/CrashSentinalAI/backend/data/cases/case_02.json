@@ -1,0 +1,20 @@
+{
+  "case_id": "CASE_02",
+  "data_origin": "SYNTHETIC",
+  "road_condition": "dry",
+  "measurements": {"skid_length_m": 18.0, "skid_owner": "VEHICLE_A"},
+  "evidence": {
+    "fir_text_file": "data/fir_samples/fir_en_before_braking.txt",
+    "photos": [
+      {"file": "data/vision_samples/c2_teal_sedan.jpg", "vehicle_label": "vehicle_a"},
+      {"file": "data/vision_samples/c2_grey_suv.jpg", "vehicle_label": "vehicle_b"}
+    ]
+  },
+  "insurer_records": {
+    "DRIVER_A": {"policy_days_before_incident": 400, "prior_rear_end_claims_24m": 0},
+    "DRIVER_B": {"policy_days_before_incident": 9, "prior_rear_end_claims_24m": 2}
+  },
+  "dashcam_events": [
+    {"party": "DRIVER_B", "event": "abrupt_stop_no_hazard", "confirmed_by": "reviewer_demo"}
+  ]
+}

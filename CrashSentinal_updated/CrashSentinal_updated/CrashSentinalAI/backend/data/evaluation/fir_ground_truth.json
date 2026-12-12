@@ -1,0 +1,168 @@
+{
+  "description": "Manually verified synthetic FIR ground truth for all 6 files in backend/data/fir_samples/.",
+  "samples": [
+    {
+      "sample_id": "fir_en_before_braking",
+      "file": "data/fir_samples/fir_en_before_braking.txt",
+      "language": "en",
+      "expected_statements": [
+        {
+          "party": "DRIVER_A",
+          "claimed_speed_kmh": 25.0,
+          "speed_unit_stated": "kmh",
+          "speed_reference": "BEFORE_BRAKING",
+          "brake_point_m": 15.0,
+          "own_vehicle_zone": "front_bumper",
+          "other_vehicle_zone": "rear_bumper",
+          "quote_verified": true
+        },
+        {
+          "party": "DRIVER_B",
+          "claimed_speed_kmh": null,
+          "speed_unit_stated": "unstated",
+          "speed_reference": "UNSPECIFIED",
+          "brake_point_m": null,
+          "own_vehicle_zone": "rear_bumper",
+          "other_vehicle_zone": null,
+          "quote_verified": true
+        }
+      ]
+    },
+    {
+      "sample_id": "fir_en_at_impact_kmh",
+      "file": "data/fir_samples/fir_en_at_impact_kmh.txt",
+      "language": "en",
+      "expected_statements": [
+        {
+          "party": "DRIVER_A",
+          "claimed_speed_kmh": 25.0,
+          "speed_unit_stated": "kmh",
+          "speed_reference": "AT_IMPACT",
+          "brake_point_m": null,
+          "own_vehicle_zone": null,
+          "other_vehicle_zone": "rear_bumper",
+          "quote_verified": true
+        },
+        {
+          "party": "DRIVER_B",
+          "claimed_speed_kmh": null,
+          "speed_unit_stated": "unstated",
+          "speed_reference": "UNSPECIFIED",
+          "brake_point_m": null,
+          "own_vehicle_zone": "rear_bumper",
+          "other_vehicle_zone": null,
+          "quote_verified": true
+        }
+      ]
+    },
+    {
+      "sample_id": "fir_en_at_impact_unstated_unit",
+      "file": "data/fir_samples/fir_en_at_impact.txt",
+      "language": "en",
+      "notes": "Statement says 'doing about 25 when we hit' with no speed unit; conservative unstated/null handling.",
+      "expected_statements": [
+        {
+          "party": "DRIVER_A",
+          "claimed_speed_kmh": null,
+          "speed_unit_stated": "unstated",
+          "speed_reference": "UNSPECIFIED",
+          "brake_point_m": null,
+          "own_vehicle_zone": null,
+          "other_vehicle_zone": "rear_bumper",
+          "quote_verified": true
+        },
+        {
+          "party": "DRIVER_B",
+          "claimed_speed_kmh": null,
+          "speed_unit_stated": "unstated",
+          "speed_reference": "UNSPECIFIED",
+          "brake_point_m": null,
+          "own_vehicle_zone": "rear_bumper",
+          "other_vehicle_zone": null,
+          "quote_verified": true
+        }
+      ]
+    },
+    {
+      "sample_id": "fir_en_no_speed",
+      "file": "data/fir_samples/fir_en_no_speed.txt",
+      "language": "en",
+      "expected_statements": [
+        {
+          "party": "DRIVER_A",
+          "claimed_speed_kmh": null,
+          "speed_unit_stated": "unstated",
+          "speed_reference": "UNSPECIFIED",
+          "brake_point_m": null,
+          "own_vehicle_zone": "left_front",
+          "other_vehicle_zone": "right_rear",
+          "quote_verified": true
+        },
+        {
+          "party": "WITNESS",
+          "claimed_speed_kmh": null,
+          "speed_unit_stated": "unstated",
+          "speed_reference": "UNSPECIFIED",
+          "brake_point_m": null,
+          "own_vehicle_zone": null,
+          "other_vehicle_zone": null,
+          "quote_verified": true
+        }
+      ]
+    },
+    {
+      "sample_id": "fir_hi_before_braking",
+      "file": "data/fir_samples/fir_hi_before_braking.txt",
+      "language": "hi",
+      "expected_statements": [
+        {
+          "party": "DRIVER_A",
+          "claimed_speed_kmh": 25.0,
+          "speed_unit_stated": "kmh",
+          "speed_reference": "BEFORE_BRAKING",
+          "brake_point_m": 15.0,
+          "own_vehicle_zone": "front_bumper",
+          "other_vehicle_zone": "rear_bumper",
+          "quote_verified": true
+        },
+        {
+          "party": "DRIVER_B",
+          "claimed_speed_kmh": null,
+          "speed_unit_stated": "unstated",
+          "speed_reference": "UNSPECIFIED",
+          "brake_point_m": null,
+          "own_vehicle_zone": "rear_bumper",
+          "other_vehicle_zone": null,
+          "quote_verified": true
+        }
+      ]
+    },
+    {
+      "sample_id": "fir_te_before_braking",
+      "file": "data/fir_samples/fir_te_before_braking.txt",
+      "language": "te",
+      "expected_statements": [
+        {
+          "party": "DRIVER_A",
+          "claimed_speed_kmh": 25.0,
+          "speed_unit_stated": "kmh",
+          "speed_reference": "BEFORE_BRAKING",
+          "brake_point_m": 15.0,
+          "own_vehicle_zone": "front_bumper",
+          "other_vehicle_zone": "rear_bumper",
+          "quote_verified": true
+        },
+        {
+          "party": "DRIVER_B",
+          "claimed_speed_kmh": null,
+          "speed_unit_stated": "unstated",
+          "speed_reference": "UNSPECIFIED",
+          "brake_point_m": null,
+          "own_vehicle_zone": "rear_bumper",
+          "other_vehicle_zone": null,
+          "quote_verified": true
+        }
+      ]
+    }
+  ]
+}

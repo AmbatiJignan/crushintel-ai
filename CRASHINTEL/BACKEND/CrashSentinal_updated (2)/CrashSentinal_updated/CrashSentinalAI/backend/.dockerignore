@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+crashintel.db
+crashintel.db-*
+originals/
+data/runs/
+data/reports/
+.env
+.env.*

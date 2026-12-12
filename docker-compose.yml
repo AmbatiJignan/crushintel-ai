@@ -1,0 +1,99 @@
+services:
+  backend:
+    build:
+      context: ./CRASHINTEL/BACKEND/CrashSentinal_updated (2)/CrashSentinal_updated/CrashSentinalAI/backend
+      dockerfile: Dockerfile
+    container_name: crushintel-backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+      - path: ./CRASHINTEL/BACKEND/CrashSentinal_updated (2)/CrashSentinal_updated/CrashSentinalAI/.env
+        required: false
+    environment:
+      APP_ENV: production
+      DATABASE_URL: sqlite:////app/storage/crashintel.db
+      ORIGINALS_DIR: /app/originals
+      CACHE_DIR: /app/data/cache
+      REPORTS_DIR: /app/data/reports
+      DEMO_MODE: ${DEMO_MODE:-false}
+      CACHE_ONLY: ${CACHE_ONLY:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:3000,http://localhost:5174}
+    volumes:
+      - crushintel_db:/app/storage
+      - crushintel_originals:/app/originals
+      - crushintel_runs:/app/data/runs
+      - crushintel_reports:/app/data/reports
+      - crushintel_cache:/app/data/cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/cases', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  world:
+    build:
+      context: ./CRASHINTEL/3d-crashworld (2)/3d-crashworld
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /
+        VITE_BASE_PATH: /world/
+        VITE_PARENT_ORIGIN: ${VITE_PARENT_ORIGIN:-}
+    container_name: crushintel-world
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/ >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./CrashSentinal_updated/CrashSentinal_updated/CrashSentinalAI/frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE: /
+        NEXT_PUBLIC_3D_WORLD_URL: /world
+    container_name: crushintel-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+      world:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  proxy:
+    image: nginx:1.27-alpine
+    container_name: crushintel-proxy
+    restart: unless-stopped
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_healthy
+      world:
+        condition: service_started
+    ports:
+      - "${CRUSHINTEL_PORT:-8080}:80"
+    volumes:
+      - ./deploy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/healthz >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  crushintel_db:
+  crushintel_originals:
+  crushintel_runs:
+  crushintel_reports:
+  crushintel_cache:

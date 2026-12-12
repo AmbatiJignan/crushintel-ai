@@ -1,0 +1,12 @@
+{
+  "case_id": "CASE_03",
+  "data_origin": "SYNTHETIC",
+  "road_condition": "dry",
+  "measurements": {"skid_owner": "VEHICLE_A"},
+  "evidence": {
+    "fir_text_file": "data/fir_samples/fir_en_before_braking.txt",
+    "photos": []
+  },
+  "insurer_records": {},
+  "dashcam_events": []
+}

@@ -1,0 +1,20 @@
+.env
+*.db
+backend/originals/
+backend/data/cache/
+backend/data/reports/
+data/reports/
+__pycache__/
+.pytest_cache/
+node_modules/
+.next/
+.venv/
+
+# local/derived data
+backend/derived/
+*.zip
+# public web photos used only for private testing (licence not ours)
+backend/data/vision_samples/*.jpg
+backend/data/vision_samples/*.jpeg
+backend/data/vision_samples/*.jfif
+backend/data/vision_samples/*.png

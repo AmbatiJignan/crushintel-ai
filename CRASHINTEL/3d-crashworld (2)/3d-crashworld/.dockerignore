@@ -1,0 +1,8 @@
+node_modules/
+dist/
+_archive/
+.git/
+*.zip
+*.blend
+.env
+.env.*

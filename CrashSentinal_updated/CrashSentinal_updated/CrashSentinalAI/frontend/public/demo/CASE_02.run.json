@@ -1,0 +1,375 @@
+{
+  "run_id": "81ada57789db45eea55a1d673e5638b1",
+  "status": "COMPLETED",
+  "error": null,
+  "case_id": "CASE_02",
+  "case_input": {
+    "case_id": "CASE_02",
+    "data_origin": "SYNTHETIC",
+    "road_condition": "dry",
+    "measurements": {
+      "skid_length_m": 18.0,
+      "skid_owner": "VEHICLE_A"
+    },
+    "evidence": {
+      "fir_text_file": "data/fir_samples/fir_en_before_braking.txt",
+      "photos": [
+        {
+          "file": "data/vision_samples/c2_teal_sedan.jpg",
+          "vehicle_label": "vehicle_a"
+        },
+        {
+          "file": "data/vision_samples/c2_grey_suv.jpg",
+          "vehicle_label": "vehicle_b"
+        }
+      ]
+    },
+    "insurer_records": {
+      "DRIVER_A": {
+        "policy_days_before_incident": 400,
+        "prior_rear_end_claims_24m": 0
+      },
+      "DRIVER_B": {
+        "policy_days_before_incident": 9,
+        "prior_rear_end_claims_24m": 2
+      }
+    },
+    "dashcam_events": [
+      {
+        "party": "DRIVER_B",
+        "event": "abrupt_stop_no_hazard",
+        "confirmed_by": "reviewer_demo"
+      }
+    ]
+  },
+  "facts": {
+    "statements": [
+      {
+        "party": "DRIVER_A",
+        "claimed_speed_kmh": 25.0,
+        "speed_unit_stated": "kmh",
+        "speed_reference": "BEFORE_BRAKING",
+        "brake_point_m": 15.0,
+        "brake_unit_stated": "m",
+        "signal_claim": "green",
+        "own_vehicle_zone": "front_bumper",
+        "other_vehicle_zone": "rear_bumper",
+        "own_vehicle_zone_text": "front bumper",
+        "other_vehicle_zone_text": "rear bumper",
+        "source_quote": "I was approaching the signal on a green light at 25 km/h, braked 15 m before impact when Vehicle B stopped abruptly ahead of me without hazard lights. My front bumper hit the rear bumper of Vehicle B.",
+        "source_language": "en",
+        "quote_verified": true
+      },
+      {
+        "party": "DRIVER_B",
+        "claimed_speed_kmh": null,
+        "speed_unit_stated": "unstated",
+        "speed_reference": "UNSPECIFIED",
+        "brake_point_m": null,
+        "brake_unit_stated": "unstated",
+        "signal_claim": null,
+        "own_vehicle_zone": "rear_bumper",
+        "other_vehicle_zone": null,
+        "own_vehicle_zone_text": "rear bumper",
+        "other_vehicle_zone_text": null,
+        "source_quote": "I slowed down due to traffic ahead and felt an impact from behind on my rear bumper.",
+        "source_language": "en",
+        "quote_verified": true
+      }
+    ],
+    "extraction_status": "COMPLETED",
+    "ambiguity_notes": [],
+    "cached": true
+  },
+  "observations": [
+    {
+      "damage_zone": "left_front",
+      "additional_zones": [
+        "front_bumper"
+      ],
+      "severity": "severe",
+      "description": "The green sedan shows severe crush damage to the left front hood and front bumper.",
+      "status_label": "OBSERVED",
+      "verification_status": "UNVERIFIED",
+      "model_confidence": 0.95,
+      "image_id": "CASE_02_1_c2_teal_sedan",
+      "vehicle_label": "vehicle_a"
+    },
+    {
+      "damage_zone": "rear_bumper",
+      "additional_zones": [],
+      "severity": "moderate",
+      "description": "The rear bumper of the dark SUV shows visible damage and deformation.",
+      "status_label": "OBSERVED",
+      "verification_status": "UNVERIFIED",
+      "model_confidence": 0.95,
+      "image_id": "CASE_02_2_c2_grey_suv",
+      "vehicle_label": "vehicle_b"
+    }
+  ],
+  "physics": {
+    "check_type": "SKID_TO_SPEED",
+    "status": "COMPLETED",
+    "reason": null,
+    "vehicle_attributed": "VEHICLE_A",
+    "skid_distance_m": 18.0,
+    "friction_range": {
+      "low": 0.5,
+      "nominal": 0.7,
+      "high": 0.8
+    },
+    "speed_range_kmh": {
+      "low": 47.8,
+      "nominal": 56.6,
+      "high": 60.5
+    },
+    "speed_reference": "START_OF_MEASURED_SKID",
+    "status_label": "CALCULATED",
+    "assumptions": [
+      "level road",
+      "friction range supplied"
+    ],
+    "limitations": [
+      "ABS may reduce visible marks",
+      "not an impact-speed estimate"
+    ],
+    "human_verification_required": true
+  },
+  "route": {
+    "route": "ROUTE_TO_SIU_ADJUSTER",
+    "reason_codes": [
+      "HIGH_RISK_SCORE"
+    ],
+    "human_review_required": true,
+    "final_claim_decision": null
+  },
+  "findings": [
+    {
+      "finding_id": "speed_comparison_DRIVER_A",
+      "party": "DRIVER_A",
+      "kind": "SPEED_CONFLICT",
+      "verdict": "BELOW_RANGE",
+      "is_conflict": true,
+      "reason": null,
+      "claimed_speed_kmh": 25.0,
+      "calculated_range_kmh": {
+        "low": 47.8,
+        "nominal": 56.6,
+        "high": 60.5
+      },
+      "source_references": [
+        "FIR (DRIVER_A): \"I was approaching the signal on a green light at 25 km/h, braked 15 m before impact when Vehicle B stopped abruptly ahead of me without hazard lights. My front bumper hit the rear bumper of Vehicle B.\"",
+        "Measurement: skid_length_m=18.0 m, skid_owner=VEHICLE_A, skid_start_range=47.8-60.5 km/h (nominal 56.6 km/h)"
+      ],
+      "summary": "DRIVER_A claimed 25.0 km/h (BEFORE_BRAKING); calculated skid-start range is 47.8-60.5 km/h (BELOW_RANGE)."
+    }
+  ],
+  "damage_matches": [
+    {
+      "vehicle_label": "vehicle_a",
+      "party": "DRIVER_A",
+      "fir_zone": "front_bumper",
+      "vision_zone": "left_front",
+      "match": "PARTIAL",
+      "status": "COMPLETED",
+      "reason": null,
+      "review_flag": "DAMAGE_MATCH_PARTIAL_VEHICLE_A: FIR=front_bumper vs vision=left_front"
+    },
+    {
+      "vehicle_label": "vehicle_b",
+      "party": "DRIVER_B",
+      "fir_zone": "rear_bumper",
+      "vision_zone": "rear_bumper",
+      "match": "FULL",
+      "status": "COMPLETED",
+      "reason": null,
+      "review_flag": null
+    }
+  ],
+  "review_flags": [
+    "SPEED_CONFLICT (DRIVER_A): DRIVER_A claimed 25.0 km/h (BEFORE_BRAKING); calculated skid-start range is 47.8-60.5 km/h (BELOW_RANGE).",
+    "DAMAGE_MATCH_PARTIAL_VEHICLE_A: FIR=front_bumper vs vision=left_front"
+  ],
+  "risk": {
+    "DRIVER_A": {
+      "party": "DRIVER_A",
+      "score": 0,
+      "score_type": "RISK_INDICATOR_NOT_PROBABILITY",
+      "included": [],
+      "excluded": [],
+      "rule_version": "demo-1"
+    },
+    "DRIVER_B": {
+      "party": "DRIVER_B",
+      "score": 75,
+      "score_type": "RISK_INDICATOR_NOT_PROBABILITY",
+      "included": [
+        {
+          "id": "POLICY_NEW",
+          "weight": 25,
+          "source": "insurer_records",
+          "reason": "Policy bound 9 days before incident (< 15)."
+        },
+        {
+          "id": "PRIOR_REAR_END_CLAIMS",
+          "weight": 25,
+          "source": "insurer_records",
+          "reason": "2 prior rear-end claims in 24 months (>= 2)."
+        },
+        {
+          "id": "ABRUPT_STOP_NO_HAZARD",
+          "weight": 25,
+          "source": "dashcam_events",
+          "reason": "Confirmed by reviewer_demo."
+        }
+      ],
+      "excluded": [],
+      "rule_version": "demo-1"
+    }
+  },
+  "gaps": [],
+  "drafted_requests": [],
+  "completed_actions": [
+    "run_extraction",
+    "run_vision",
+    "check_damage_match",
+    "score_risk",
+    "run_physics",
+    "compare_claim",
+    "detect_gaps",
+    "draft_evidence_request",
+    "route_case"
+  ],
+  "failed_actions": [],
+  "trace": [
+    {
+      "step": 1,
+      "node": "observe",
+      "action": "run_extraction",
+      "reason": "Extract explicitly stated facts and quotes from the FIR text.",
+      "planner_note": "Deterministic order: next pending action 'run_extraction'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:10:36.692508+00:00"
+    },
+    {
+      "step": 2,
+      "node": "observe",
+      "action": "run_vision",
+      "reason": "Inspect uploaded vehicle photos for visible exterior damage zones and severity.",
+      "planner_note": "Deterministic order: next pending action 'run_vision'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:10:37.023185+00:00"
+    },
+    {
+      "step": 3,
+      "node": "observe",
+      "action": "run_physics",
+      "reason": "Calculate the skid-start speed range from the measured skid length.",
+      "planner_note": "Deterministic order: next pending action 'run_physics'.",
+      "status": "CALCULATED",
+      "timestamp": "2026-12-10T09:10:37.033298+00:00"
+    },
+    {
+      "step": 4,
+      "node": "observe",
+      "action": "compare_claim",
+      "reason": "Compare claimed pre-braking speed against the calculated skid-start speed range.",
+      "planner_note": "Deterministic order: next pending action 'compare_claim'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:10:37.040161+00:00"
+    },
+    {
+      "step": 5,
+      "node": "observe",
+      "action": "check_damage_match",
+      "reason": "Compare FIR-stated vehicle damage zones against observed photo damage zones.",
+      "planner_note": "Deterministic order: next pending action 'check_damage_match'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:10:37.045579+00:00"
+    },
+    {
+      "step": 6,
+      "node": "observe",
+      "action": "score_risk",
+      "reason": "Evaluate deterministic risk indicators from insurer records and confirmed dashcam events.",
+      "planner_note": "Deterministic order: next pending action 'score_risk'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:10:37.052220+00:00"
+    },
+    {
+      "step": 7,
+      "node": "observe",
+      "action": "detect_gaps",
+      "reason": "Identify missing critical evidence inputs needed for full case verification.",
+      "planner_note": "Deterministic order: next pending action 'detect_gaps'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:10:37.056604+00:00"
+    },
+    {
+      "step": 8,
+      "node": "observe",
+      "action": "draft_evidence_request",
+      "reason": "No evidence gaps detected; skipped drafting evidence requests.",
+      "planner_note": "Deterministic order: next pending action 'draft_evidence_request'.",
+      "status": "SKIPPED",
+      "timestamp": "2026-12-10T09:10:37.062442+00:00"
+    },
+    {
+      "step": 9,
+      "node": "observe",
+      "action": "route_case",
+      "reason": "Determine the claim review route from risk scores, conflicts, missing inputs, and damage match.",
+      "planner_note": "Deterministic order: next pending action 'route_case'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:10:37.070774+00:00"
+    },
+    {
+      "step": 10,
+      "node": "observe",
+      "action": "run_physics",
+      "reason": "Calculate the skid-start speed range from the measured skid length.",
+      "planner_note": "Deterministic order: next pending action 'run_physics'.",
+      "status": "CALCULATED",
+      "timestamp": "2026-12-10T09:11:16.612597+00:00"
+    },
+    {
+      "step": 11,
+      "node": "observe",
+      "action": "compare_claim",
+      "reason": "Compare claimed pre-braking speed against the calculated skid-start speed range.",
+      "planner_note": "Deterministic order: next pending action 'compare_claim'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:11:16.737457+00:00"
+    },
+    {
+      "step": 12,
+      "node": "observe",
+      "action": "detect_gaps",
+      "reason": "Identify missing critical evidence inputs needed for full case verification.",
+      "planner_note": "Deterministic order: next pending action 'detect_gaps'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:11:16.857829+00:00"
+    },
+    {
+      "step": 13,
+      "node": "observe",
+      "action": "draft_evidence_request",
+      "reason": "No evidence gaps detected; skipped drafting evidence requests.",
+      "planner_note": "Deterministic order: next pending action 'draft_evidence_request'.",
+      "status": "SKIPPED",
+      "timestamp": "2026-12-10T09:11:16.975842+00:00"
+    },
+    {
+      "step": 14,
+      "node": "observe",
+      "action": "route_case",
+      "reason": "Determine the claim review route from risk scores, conflicts, missing inputs, and damage match.",
+      "planner_note": "Deterministic order: next pending action 'route_case'.",
+      "status": "COMPLETED",
+      "timestamp": "2026-12-10T09:11:17.087152+00:00"
+    }
+  ],
+  "needs_human_attention": false,
+  "human_review_required": true,
+  "final_claim_decision": null
+}

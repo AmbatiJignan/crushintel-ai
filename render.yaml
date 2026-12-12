@@ -1,0 +1,41 @@
+# Render Infrastructure-as-Code Blueprint for CRUSHINTEL AI Backend + PostgreSQL
+# Uses Free-tier resources ($0/mo). Do not store secrets in this file.
+
+databases:
+  - name: crushintel-db
+    databaseName: crushintel
+    user: crushintel_user
+    plan: free
+
+services:
+  - type: web
+    name: crushintel-api
+    runtime: python
+    plan: free
+    rootDir: CRASHINTEL/BACKEND/CrashSentinal_updated (2)/CrashSentinal_updated/CrashSentinalAI/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: "3.13.2"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crushintel-db
+          property: connectionString
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: BLOB_READ_WRITE_TOKEN
+        sync: false
+      - key: BLOB_ACCESS
+        value: private
+      - key: DEMO_MODE
+        value: "false"
+      - key: CACHE_ONLY
+        value: "false"
+      - key: CORS_ORIGINS
+        value: https://crushintel-ai.vercel.app,https://crushintel-3d-world.vercel.app,http://localhost:3000,http://localhost:5174

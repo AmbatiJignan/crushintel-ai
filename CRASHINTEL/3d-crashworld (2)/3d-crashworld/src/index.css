@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+  --hud-bg: rgba(11, 18, 33, 0.86);
+  --hud-bg-solid: #0b1221;
+  --hud-border: rgba(148, 163, 184, 0.24);
+  --hud-surface: rgba(30, 41, 59, 0.72);
+  --hud-surface-hover: rgba(51, 65, 85, 0.9);
+  --hud-active: #2563eb;
+  --hud-active-border: #60a5fa;
+  --hud-text: #f8fafc;
+  --hud-muted: #cbd5e1;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #09111f;
+  color: var(--hud-text);
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --hud-bg: Canvas;
+    --hud-bg-solid: Canvas;
+    --hud-border: CanvasText;
+    --hud-surface: ButtonFace;
+    --hud-surface-hover: Highlight;
+    --hud-active: Highlight;
+    --hud-active-border: HighlightText;
+    --hud-text: CanvasText;
+    --hud-muted: CanvasText;
+  }
+}
+
+/* First-load overlay shown until the Three.js Canvas is created, so users
+   see progress instead of a blank dark screen while the city builds. */
+@keyframes app-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.app-loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #09111f;
+  color: #cbd5e1;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.app-loading-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid rgba(148, 163, 184, 0.25);
+  border-top-color: #60a5fa;
+  animation: app-loading-spin 0.8s linear infinite;
+}
