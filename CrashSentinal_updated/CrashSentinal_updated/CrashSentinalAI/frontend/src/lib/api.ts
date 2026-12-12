@@ -19,7 +19,7 @@ import type {
 
 const DEFAULT_API_BASE = "http://127.0.0.1:8000";
 const DEFAULT_3D_WORLD_BASE = "http://127.0.0.1:5174";
-const DEFAULT_TIMEOUT_MS = 12000;
+const DEFAULT_TIMEOUT_MS = 45000;
 
 export function getApiBase(): string {
   const raw = process.env.NEXT_PUBLIC_API_BASE?.trim();
@@ -279,7 +279,7 @@ export async function getReconstruction(
   return requestJson<ReconstructionSummaryPayload>(
     `/api/runs/${encodeURIComponent(caseId)}/reconstruction?duration_s=${durationS}`,
     undefined,
-    20000,
+    45000,
   );
 }
 
@@ -318,7 +318,7 @@ export async function exportPdf(
     screenshots && screenshots.length > 0
       ? { method: "POST", body: JSON.stringify({ screenshots }) }
       : { method: "POST" },
-    30000,
+    60000,
   );
 }
 

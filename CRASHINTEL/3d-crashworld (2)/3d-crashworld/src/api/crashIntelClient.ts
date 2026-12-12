@@ -78,7 +78,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
 
 export async function checkBackendHealth(): Promise<{ online: boolean; error?: string }> {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 3500);
+  const timer = window.setTimeout(() => controller.abort(), 20000);
   try {
     const resp = await fetch(`${API_BASE_URL}/api/cases`, { signal: controller.signal });
     if (!resp.ok) {
